@@ -1,0 +1,55 @@
+name: Deploy LEVARCA to ardi-work
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: levarca-build
+          path: |
+            .next
+            public
+            package.json
+            package-lock.json
+            next.config.mjs
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: levarca-build
+          path: /home/ardi/apps/levarca/levarca-ecommerce
+
+      - name: Restart app with PM2
+        run: |
+          cd /home/ardi/apps/levarca/levarca-ecommerce
+          npm ci --omit=dev
+          pm2 restart levarca || pm2 start npm --name "levarca" -- start
+          pm2 save
