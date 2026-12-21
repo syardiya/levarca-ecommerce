@@ -48,6 +48,8 @@ jobs:
           path: /home/ardi/apps/levarca/levarca-ecommerce
 
       - name: Restart app with PM2
+        env:
+          RUNNER_TRACKING_ID: ""
         run: |
           cd /home/ardi/apps/levarca/levarca-ecommerce
           npm ci --omit=dev
