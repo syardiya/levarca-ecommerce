@@ -177,10 +177,43 @@ export const BRAND_CONFIG = {
   location: "Cikarang (Online)",
   whatsappNumber: "6285894121730",
   whatsappDisplay: "0858-9412-1730",
-  siteUrl: "https://levarca-ecommerce.vercel.app",
+  siteUrl: "https://levarca.biz.id",
   logoPngPath: "/logo.png",
   logoSvgPath: "/logo.svg",
 };
+
+export interface ProductFaqItem {
+  question: string;
+  answer: string;
+}
+
+export const PRODUCT_FAQS: ProductFaqItem[] = [
+  {
+    question: "Apa bahan dan ukuran Pashmina LEVARCA?",
+    answer:
+      "Pashmina LEVARCA terbuat dari bahan Modal Viscose pilihan dengan ukuran ± 175 x 70 cm dan finishing Jahit Double Stitch yang rapi dan kuat.",
+  },
+  {
+    question: "Bagaimana karakter kain Modal Viscose saat dipakai?",
+    answer:
+      "Bahannya tipis, ringan, breathable, adem di kulit, dan jatuh natural sehingga tidak menumpuk saat dililit di leher. Disarankan memakai ciput atau inner agar tampilan tetap tertutup rapi.",
+  },
+  {
+    question: "Apa saja 5 varian warna yang tersedia dan berapa harganya?",
+    answer:
+      "Tersedia 5 warna: Midnight Navy (LVR-MVC-NVY), Sweet Candy (LVR-MVC-SWC), Dusty Rose (LVR-MVC-DRS), Butter Cream (LVR-MVC-BTC), dan Mocha Taupe (LVR-MVC-MTP). Harga promo saat ini Rp 89.000 per pcs (dari harga normal Rp 129.000).",
+  },
+  {
+    question: "Bagaimana cara merawat Pashmina Modal Viscose agar awet?",
+    answer:
+      "Cuci lembut dengan tangan menggunakan air dingin dan deterjen cair ringan, hindari memeras terlalu keras atau memakai pemutih, jemur di tempat teduh dengan posisi digantung lurus, lalu setrika suhu rendah (mode silk/rayon) atau steamer uap.",
+  },
+  {
+    question: "Dari mana pengiriman dilakukan dan bagaimana cara pemesanannya?",
+    answer:
+      "Pengiriman dilakukan setiap hari dari Cikarang (Reguler & Instant) dengan pembayaran via Transfer Bank, QRIS, atau konfirmasi Admin WhatsApp di 0858-9412-1730 (termasuk tanya info promo bundling pembelian minimal 2 pcs).",
+  },
+];
 
 export function formatIDR(amount: number): string {
   return new Intl.NumberFormat("id-ID", {

@@ -77,6 +77,7 @@ export default function HeroHijabCanvas({
 }: HeroHijabCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
+  const [isPageVisible, setIsPageVisible] = useState(true);
   const [isMobileDevice, setIsMobileDevice] = useState(false);
   const [isLowPower, setIsLowPower] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -126,6 +127,17 @@ export default function HeroHijabCanvas({
     return () => {
       window.removeEventListener("resize", checkDevice);
       if (observer) observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsPageVisible(!document.hidden);
+    };
+    handleVisibilityChange();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -194,7 +206,7 @@ export default function HeroHijabCanvas({
       title="Sentuh & geser kiri/kanan untuk memutar 3D Pashmina"
     >
       <Canvas
-        frameloop={isVisible ? "always" : "never"}
+        frameloop={isVisible && isPageVisible ? "always" : "never"}
         dpr={isLowPower ? [1, 1.25] : [1, 1.65]}
         camera={{ position: [0, -0.2, 5.3], fov: 38 }}
         gl={{

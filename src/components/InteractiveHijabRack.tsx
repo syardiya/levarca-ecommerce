@@ -37,6 +37,8 @@ export default function InteractiveHijabRack({
   const { addItem, buildPromoInquiryUrl } = useCart();
   const [centeredIndex, setCenteredIndex] = useState<number>(0);
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [shouldLoadRack3D, setShouldLoadRack3D] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -65,6 +67,7 @@ export default function InteractiveHijabRack({
   }, []);
 
   const scrollToIndex = useCallback((index: number) => {
+    setShouldLoadRack3D(true);
     const container = scrollContainerRef.current;
     const item = itemRefs.current[index];
     if (!container || !item) return;
@@ -88,6 +91,27 @@ export default function InteractiveHijabRack({
     return () => container.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      setShouldLoadRack3D(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadRack3D(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01, rootMargin: "350px 0px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   const activeVariant: HijabVariant =
     HIJAB_VARIANTS[centeredIndex] || HIJAB_VARIANTS[0];
 
@@ -99,6 +123,7 @@ export default function InteractiveHijabRack({
 
   return (
     <section
+      ref={sectionRef}
       id="hijab-rack"
       className="relative w-full py-24 md:py-32 bg-[#FAF8F5] text-stone-900 overflow-hidden border-t border-stone-900/10"
     >
@@ -201,14 +226,23 @@ export default function InteractiveHijabRack({
                 }`}
               >
                 <div className="relative w-full h-[360px] sm:h-[400px] flex items-center justify-center">
-                  <RackHijabCanvas
-                    fabricHex={variant.fabricHex}
-                    sheenHex={variant.sheenHex}
-                    shadowHex={variant.shadowHex}
-                    isCentered={isCentered}
-                    offsetFromCenter={offsetFromCenter}
-                    phaseOffset={index * 1.38}
-                  />
+                  {shouldLoadRack3D ? (
+                    <RackHijabCanvas
+                      fabricHex={variant.fabricHex}
+                      sheenHex={variant.sheenHex}
+                      shadowHex={variant.shadowHex}
+                      isCentered={isCentered}
+                      offsetFromCenter={offsetFromCenter}
+                      phaseOffset={index * 1.38}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <div
+                        className="w-28 h-52 rounded-2xl border border-stone-900/10 animate-pulse"
+                        style={{ backgroundColor: `${variant.fabricHex}30` }}
+                      />
+                    </div>
+                  )}
 
                   <div
                     className={`pointer-events-none absolute bottom-3 w-36 h-5 rounded-full blur-md transition-all duration-500 ${

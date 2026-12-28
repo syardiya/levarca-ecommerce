@@ -14,6 +14,7 @@ import {
 import {
   HIJAB_VARIANTS,
   HijabVariant,
+  PRODUCT_FAQS,
   PRODUCT_SPECS,
 } from "@/data/hijabVariants";
 import { useCart } from "@/context/CartContext";
@@ -249,7 +250,8 @@ export default function EditorialCraftSection({
             {HIJAB_VARIANTS.map((variant: HijabVariant, idx: number) => (
               <div
                 key={variant.id}
-                className="group bg-white/85 rounded-3xl border border-stone-900/10 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                id={variant.id}
+                className="group bg-white/85 rounded-3xl border border-stone-900/10 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-500 flex flex-col justify-between scroll-mt-24"
               >
                 {/* Visual Drape Swatch Header */}
                 <div
@@ -335,6 +337,37 @@ export default function EditorialCraftSection({
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Semantic FAQ Section for Buyers & AI Search (GEO) */}
+        <div
+          id="faq"
+          className="mt-20 pt-14 border-t border-stone-900/10 space-y-8"
+        >
+          <div className="space-y-2">
+            <span className="text-xs uppercase tracking-[0.26em] text-stone-500">
+              FAQ • Pertanyaan Umum
+            </span>
+            <h3 className="font-serif text-3xl sm:text-4xl text-stone-900">
+              Informasi Produk &amp; Pemesanan LEVARCA
+            </h3>
+          </div>
+
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {PRODUCT_FAQS.map((faq, idx) => (
+              <div
+                key={idx}
+                className="bg-white/80 backdrop-blur-md border border-stone-900/10 rounded-3xl p-6 space-y-2"
+              >
+                <dt className="font-serif text-xl text-stone-900 font-medium">
+                  {faq.question}
+                </dt>
+                <dd className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
